@@ -38,6 +38,7 @@
       svelte-language-server
       go
       gopls
+      imagemagick
     ];
   };
   targets.genericLinux.enable = true; # nixOsじゃない環境でNixを使うための調整をオンにしてるのだ

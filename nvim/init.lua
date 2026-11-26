@@ -66,6 +66,11 @@ vim.lsp.config('texlab', {
   cmd = { 'texlab' },
   filetypes = { 'tex', 'plaintex', 'bib' },
   root_markers = { '.git', '.latexmkrc', 'latexmkrc', '.texlabroot', 'texlabroot', 'Tectonic.toml' },
+  settings = {
+    texlab = {
+      latexFormatter = 'tex-fmt',
+    }
+  }
 })
 vim.lsp.enable('texlab')
 
@@ -82,6 +87,17 @@ vim.api.nvim_create_autocmd('FileType', { -- どのイベントで
     vim.bo.softtabstop = 2
   end,
 })
+
+vim.api.nvim_create_autocmd('FileType', { -- どのイベントで
+  pattern = 'c',                        -- どの対象のときに
+  callback = function()                   -- 何をするか
+    vim.bo.shiftwidth = 2
+    vim.bo.expandtab = true
+    vim.bo.tabstop = 2
+    vim.bo.softtabstop = 2
+  end,
+})
+
 
 -- 自分用キーバインド設定
 vim.keymap.set('n', '<leader>f', vim.lsp.buf.format, { desc = 'LSPで整形' })
