@@ -32,6 +32,7 @@
       tdf
       (texliveSmall.withPackages(ps: with ps; [ collection-langjapanese minted ])) 
       # 上は、 ps(引数): [ ps.collection-langjapanese ](関数の戻り値)
+      texlab
       vtsls
       svelte-language-server
       go
