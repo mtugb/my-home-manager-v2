@@ -47,7 +47,7 @@
     mouse = true;
     keyMode = "vi";
     escapeTime = 10; # Neovimでエスケープキーの反応が遅くなるのを防ぐ
-    # extraConfig = builtins.readFile ./tmux/tmux.conf;
+    extraConfig = builtins.readFile ./tmux.conf;
   };
   programs.gh = {
     enable = true;

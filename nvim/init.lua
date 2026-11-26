@@ -61,6 +61,14 @@ vim.lsp.enable('tombi')
 -- jdtls-nvimプラグインがconfigと同等のことをしてくっれる
 vim.lsp.enable("jdtls")
 
+
+vim.lsp.config('texlab', {
+  cmd = { 'texlab' },
+  filetypes = { 'tex', 'plaintex', 'bib' },
+  root_markers = { '.git', '.latexmkrc', 'latexmkrc', '.texlabroot', 'texlabroot', 'Tectonic.toml' },
+})
+vim.lsp.enable('texlab')
+
 -- エラーや警告を行末に表示する（0.11から既定でオフになった）
 vim.diagnostic.config({ virtual_text = true })
 
@@ -96,5 +104,5 @@ vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live gr
 vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
 vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
 
-vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float,{desc='詳細なエラーの内容をフローティングでチェック'})
-vim.keymap.set('n', '<leader>-', '<cmd>Oil<CR>' ,{desc='Oil viewを開くぜ'})
+vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = '詳細なエラーの内容をフローティングでチェック' })
+vim.keymap.set('n', '<leader>-', '<cmd>Oil<CR>', { desc = 'Oil viewを開くぜ' })
