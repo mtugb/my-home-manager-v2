@@ -33,6 +33,7 @@
       (texliveSmall.withPackages(ps: with ps; [ collection-langjapanese minted latexmk ])) 
       # 上は、 ps(引数): [ ps.collection-langjapanese ](関数の戻り値)
       texlab
+      tex-fmt
       vtsls
       svelte-language-server
       go
