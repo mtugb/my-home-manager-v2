@@ -65,7 +65,7 @@
     historyControl = [ "ignoreboth" ]; # 重複・先頭スペースのコマンドを履歴に残さない
     shellAliases = {
       ".." = "cd ..";
-      "." = "nvim .";
+      "n." = "nvim .";
       "sw" = "git add . && home-manager switch && git commit -m \"$(date '+%F %H:%M')\"";
       "ll" = "ls -al";
       "dl" = "cd /mnt/c/Users/main/Downloads/";
