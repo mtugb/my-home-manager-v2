@@ -74,6 +74,39 @@ vim.lsp.config('texlab', {
 })
 vim.lsp.enable('texlab')
 
+vim.lsp.config('ruff', {
+  ---@type vim.lsp.Config
+  cmd = { 'ruff', 'server' },
+  filetypes = { 'python' },
+  root_markers = { 'pyproject.toml', 'ruff.toml', '.ruff.toml', '.git' },
+  settings = {},
+})
+vim.lsp.enable('ruff')
+
+vim.lsp.config('pyright', {
+  ---@type vim.lsp.Config
+  cmd = { 'pyright-langserver', '--stdio' },
+  filetypes = { 'python' },
+  root_markers = {
+    'pyrightconfig.json',
+    'pyproject.toml',
+    'setup.py',
+    'setup.cfg',
+    'requirements.txt',
+    'Pipfile',
+    '.git',
+  },
+  settings = {
+    python = {
+      analysis = {
+        typeCheckingMode = "off",
+        diagnosticMode = "openFilesOnly",
+      },
+    },
+  },
+})
+vim.lsp.enable('pyright')
+
 -- エラーや警告を行末に表示する（0.11から既定でオフになった）
 vim.diagnostic.config({ virtual_text = true })
 
@@ -89,7 +122,7 @@ vim.api.nvim_create_autocmd('FileType', { -- どのイベントで
 })
 
 vim.api.nvim_create_autocmd('FileType', { -- どのイベントで
-  pattern = 'c',                        -- どの対象のときに
+  pattern = 'c',                          -- どの対象のときに
   callback = function()                   -- 何をするか
     vim.bo.shiftwidth = 2
     vim.bo.expandtab = true
@@ -97,6 +130,7 @@ vim.api.nvim_create_autocmd('FileType', { -- どのイベントで
     vim.bo.softtabstop = 2
   end,
 })
+
 
 
 -- 自分用キーバインド設定

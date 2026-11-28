@@ -41,6 +41,7 @@
       imagemagick
       uv
       tree
+      pyright # pyrightをuvでいれたら、なんか問題が発生した。そのため、ここでいれてみる
     ];
   };
   targets.genericLinux.enable = true; # nixOsじゃない環境でNixを使うための調整をオンにしてるのだ
