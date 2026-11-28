@@ -72,6 +72,7 @@
       "rioconf" = "cd /mnt/c/Users/main/AppData/Local/rio";
       "hmm" = "cd ~/.config/home-manager/";
       "ls" = "ls --color=auto";
+      "uv-activate" = "source .venv/bin/activate";
     };
     initExtra = 
     ''
