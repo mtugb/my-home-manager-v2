@@ -40,6 +40,7 @@
       gopls
       imagemagick
       uv
+      tree
     ];
   };
   targets.genericLinux.enable = true; # nixOsじゃない環境でNixを使うための調整をオンにしてるのだ
