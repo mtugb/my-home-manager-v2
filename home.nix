@@ -85,7 +85,8 @@
     ''
     + builtins.readFile ./bashrc/crun.bash
     + builtins.readFile ./bashrc/pd-tp.bash
-    + builtins.readFile ./bashrc/notify-wezterm-cur-pwd.bash;
+    + builtins.readFile ./bashrc/notify-wezterm-cur-pwd.bash
+    + builtins.readFile ./bashrc/zoxide.bash;
   };
 }
 
