@@ -41,7 +41,7 @@
       imagemagick
       uv
       tree
-      pyright # pyrightをuvでいれたら、なんか問題が発生した。そのため、ここでいれてみる
+      pyright # uvのpyrightはnodejsに依存していて気持ち悪い(しかも、勝手にnode環境をインストールしようとして失敗することがある)ので、nixで入れる。(ruffは普通にuvで入れる)
     ];
   };
   targets.genericLinux.enable = true; # nixOsじゃない環境でNixを使うための調整をオンにしてるのだ
@@ -73,6 +73,7 @@
       "rioconf" = "cd /mnt/c/Users/main/AppData/Local/rio";
       "hmm" = "cd ~/.config/home-manager/";
       "ls" = "ls --color=auto";
+      "l" = "ls";
       "uv-activate" = "source .venv/bin/activate";
     };
     initExtra = 
