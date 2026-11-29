@@ -75,6 +75,7 @@
       "hmm" = "cd ~/.config/home-manager/";
       "ls" = "ls --color=auto";
       "l" = "ls";
+      "spdf" = "SumatraPDF.exe";
       "uv-activate" = "source .venv/bin/activate";
     };
     initExtra = 
