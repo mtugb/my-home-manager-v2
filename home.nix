@@ -43,6 +43,7 @@
       tree
       pyright # uvのpyrightはnodejsに依存していて気持ち悪い(しかも、勝手にnode環境をインストールしようとして失敗することがある)ので、nixで入れる。(ruffは普通にuvで入れる)
       zip
+      zoxide
     ];
   };
   targets.genericLinux.enable = true; # nixOsじゃない環境でNixを使うための調整をオンにしてるのだ
