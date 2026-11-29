@@ -80,7 +80,8 @@
     ''
       PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
     ''
-    + builtins.readFile ./bashrc/crun.bash;
+    + builtins.readFile ./bashrc/crun.bash
+    + builtins.readFile ./bashrc/pd-tp.bash;
   };
 }
 
