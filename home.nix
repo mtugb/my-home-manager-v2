@@ -14,38 +14,70 @@
     homeDirectory = "/home/main";
     stateVersion = "26.05";
     sessionPath = [ "$HOME/.local/bin" ]; # claude などが入っている場所をPATHに追加
-    packages = with pkgs; [
-      nixd
-      nixfmt
-      lua-language-server
-      stylua
-      clang-tools
-      gcc
-      neovim
-      jdt-language-server
-      fzf
-      ripgrep
-      fd
-      gnumake
-      tombi
-      chafa
-      tdf
-      (texliveSmall.withPackages(ps: with ps; [ collection-langjapanese minted listings latexmk ])) 
-      # 上は、 ps(引数): [ ps.collection-langjapanese ](関数の戻り値)
-      texlab
-      tex-fmt
-      vtsls
-      nodejs
-      svelte-language-server
-      go
-      gopls
-      imagemagick
-      uv
-      tree
-      pyright # uvのpyrightはnodejsに依存していて気持ち悪い(しかも、勝手にnode環境をインストールしようとして失敗することがある)ので、nixで入れる。(ruffは普通にuvで入れる)
-      zip
-      zoxide
-    ];
+    packages =
+      with pkgs;
+      let
+        my_cooool_signature = "I am Katatsumuri no gonbbeeeeee!!!! yeah!";
+
+        editor = [ neovim ];
+        cli = [
+          fzf
+          ripgrep
+          fd
+          tree
+          zip
+          zoxide
+        ];
+        media = [
+          chafa
+          tdf
+          imagemagick
+        ];
+
+        # --- 言語ごと(LSP・フォーマッタ・処理系) ---
+        nix = [
+          nixd
+          nixfmt
+        ];
+        lua = [
+          lua-language-server
+          stylua
+        ];
+        c = [
+          clang-tools
+          gcc
+          gnumake
+        ];
+        java = [ jdt-language-server ];
+        tex = [
+          (texliveSmall.withPackages (
+            ps: with ps; [
+              collection-langjapanese
+              minted
+              listings
+              latexmk
+            ]
+          ))
+          # 上は、 ps(引数): [ ps.collection-langjapanese ](関数の戻り値)
+          texlab
+          tex-fmt
+        ];
+        toml = [ tombi ];
+        web = [
+          nodejs
+          vtsls
+          svelte-language-server
+        ];
+        golang = [
+          go
+          gopls
+        ];
+        python = [
+          uv
+          pyright # uvのpyrightはnodejsに依存していて気持ち悪い(しかも、勝手にnode環境をインストールしようとして失敗することがある)ので、nixで入れる。(ruffは普通にuvで入れる)
+        ];
+      in
+      editor ++ cli ++ media ++ nix ++ lua ++ c ++ java ++ tex ++ toml ++ web ++ golang ++ python;
   };
   targets.genericLinux.enable = true; # nixOsじゃない環境でNixを使うための調整をオンにしてるのだ
   programs.home-manager.enable = true; # home-managerリポには、色んな人がPRを通して必要そうなアプリ一覧を登録してくれてるのだ。
@@ -80,8 +112,7 @@
       "spdf" = "SumatraPDF.exe";
       "uv-activate" = "source .venv/bin/activate";
     };
-    initExtra = 
-    ''
+    initExtra = ''
       PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
     ''
     + builtins.readFile ./bashrc/crun.bash
