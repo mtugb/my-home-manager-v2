@@ -35,6 +35,7 @@
       texlab
       tex-fmt
       vtsls
+      nodejs
       svelte-language-server
       go
       gopls
